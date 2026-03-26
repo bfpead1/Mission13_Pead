@@ -20,9 +20,15 @@ public class BooksController : ControllerBase
     public async Task<ActionResult<object>> GetBooks(
         int pageNumber = 1,
         int pageSize = 5,
-        string sortOrder = "asc")
+        string sortOrder = "asc",
+        string? category = null)
     {
         var query = _context.Books.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(category) && !string.Equals(category, "All", StringComparison.OrdinalIgnoreCase))
+        {
+            query = query.Where(b => b.Category == category);
+        }
 
         query = sortOrder == "desc"
             ? query.OrderByDescending(b => b.Title)
@@ -40,5 +46,17 @@ public class BooksController : ControllerBase
             totalCount,
             books
         });
+    }
+
+    [HttpGet("categories")]
+    public async Task<ActionResult<IEnumerable<string>>> GetCategories()
+    {
+        var categories = await _context.Books
+            .Select(b => b.Category)
+            .Distinct()
+            .OrderBy(category => category)
+            .ToListAsync();
+
+        return Ok(categories);
     }
 }
