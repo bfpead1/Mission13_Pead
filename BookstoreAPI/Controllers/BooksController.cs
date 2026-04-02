@@ -59,4 +59,43 @@ public class BooksController : ControllerBase
 
         return Ok(categories);
     }
+
+    // Get a single book by ID
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Book>> GetBook(int id)
+    {
+        var book = await _context.Books.FindAsync(id);
+        if (book == null) return NotFound();
+        return Ok(book);
+    }
+
+    // Add a new book to the database
+    [HttpPost]
+    public async Task<ActionResult<Book>> CreateBook([FromBody] Book book)
+    {
+        _context.Books.Add(book);
+        await _context.SaveChangesAsync();
+        return CreatedAtAction(nameof(GetBook), new { id = book.BookID }, book);
+    }
+
+    // Update an existing book by ID
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateBook(int id, [FromBody] Book book)
+    {
+        if (id != book.BookID) return BadRequest();
+        _context.Entry(book).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
+
+    // Delete a book by ID
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteBook(int id)
+    {
+        var book = await _context.Books.FindAsync(id);
+        if (book == null) return NotFound();
+        _context.Books.Remove(book);
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
 }

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import BookList from './components/BookList';
 import Cart from './components/Cart';
-import type { Book, CartItem, ShoppingState, View } from './types';
+import AdminBooks from './components/AdminBooks';
+import type { Book, CartItem, ShoppingState } from './types';
 
 const CART_STORAGE_KEY = 'bookstore-cart';
 const SHOPPING_STATE_STORAGE_KEY = 'bookstore-shopping-state';
@@ -14,7 +16,7 @@ const defaultShoppingState: ShoppingState = {
   category: 'All',
 };
 
-function App() {
+function Store() {
   const [cart, setCart] = useState<CartItem[]>(() => {
     const savedCart = sessionStorage.getItem(CART_STORAGE_KEY);
     return savedCart ? (JSON.parse(savedCart) as CartItem[]) : [];
@@ -23,7 +25,7 @@ function App() {
     const savedState = sessionStorage.getItem(SHOPPING_STATE_STORAGE_KEY);
     return savedState ? (JSON.parse(savedState) as ShoppingState) : defaultShoppingState;
   });
-  const [view, setView] = useState<View>(() => {
+  const [view, setView] = useState<'books' | 'cart'>(() => {
     const savedView = sessionStorage.getItem(VIEW_STORAGE_KEY);
     return savedView === 'cart' ? 'cart' : 'books';
   });
@@ -94,6 +96,15 @@ function App() {
       onViewCart={() => setView('cart')}
       onShoppingStateChange={setShoppingState}
     />
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Store />} />
+      <Route path="/adminbooks" element={<AdminBooks />} />
+    </Routes>
   );
 }
 

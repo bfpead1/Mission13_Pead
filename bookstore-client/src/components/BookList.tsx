@@ -32,7 +32,7 @@ function BookList({
   useEffect(() => {
     const loadBooks = async () => {
       const response = await fetch(
-        `http://localhost:5289/api/books?pageNumber=${pageNumber}&pageSize=${pageSize}&sortOrder=${sortOrder}&category=${encodeURIComponent(category)}`
+        `https://bookstore-api-bfpead-a9a2aac9gjdfbcat.canadacentral-01.azurewebsites.net/api/books?pageNumber=${pageNumber}&pageSize=${pageSize}&sortOrder=${sortOrder}&category=${encodeURIComponent(category)}`
       );
 
       const data: BooksResponse = await response.json();
@@ -46,7 +46,7 @@ function BookList({
 
   useEffect(() => {
     const loadCategories = async () => {
-      const response = await fetch('http://localhost:5289/api/books/categories');
+      const response = await fetch('https://bookstore-api-bfpead-a9a2aac9gjdfbcat.canadacentral-01.azurewebsites.net/api/books/categories');
       const data: string[] = await response.json();
       setCategories(['All', ...data]);
     };
