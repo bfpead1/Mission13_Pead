@@ -13,7 +13,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins("http://localhost:5173", "https://jolly-forest-0c7309c0f.6.azurestaticapps.net")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
